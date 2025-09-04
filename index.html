@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <title>FLONZA - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    
+    <!-- Lottie Player script -->
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+    <style>
+        /* --- Styles from FLONZA AI Premium System --- */
+        :root {
+          --bg-start: #1a0933; --bg-end: #2d1b69;
+          --card-bg: rgba(255, 255, 255, 0.08);
+          --card-border: rgba(255, 255, 255, 0.12);
+          --text-dark: #FFFFFF; --text-light: #B2A8D6;
+          --accent-1: #9D85C5; --accent-2: #B39DDB;
+          --accent-3: #7B68EE; --accent-4: #6A5ACD;
+          --accent-cream: #F3F3FD; --shadow-color: rgba(0, 0, 0, 0.3);
+          --success: #4ECCA3; --danger: #E96479;
+        }
+        
+        * {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+          user-select: none;
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+        }
+        
+        body { 
+          background: linear-gradient(135deg, var(--bg-start), var(--bg-end)); 
+          font-family: "El Messiri", sans-serif; 
+          min-height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 1rem;
+          color: var(--text-dark);
+          position: relative;
+          overflow: hidden;
+        }
+        
+        #particles-js {
+          position: fixed;
+          width: 100%;
+          height: 100%;
+          top: 0;
+          left: 0;
+          z-index: -1;
+        }
+        
+        /* --- Login Specific Styles --- */
+        .card-premium { 
+          background: var(--card-bg); 
+          backdrop-filter: blur(16px); 
+          border: 1px solid var(--card-border); 
+          border-radius: 1.5rem; 
+          box-shadow: 0 12px 40px 0 var(--shadow-color);
+          transition: all 0.3s ease;
+          position: relative;
+          overflow: hidden;
+        }
+        
+        .card-premium::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 1px;
+          background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        }
+        
+        .text-animated { 
+          font-size: 48px; 
+          font-weight: 700; 
+          fill: url(#premium-gradient); 
+          stroke: var(--text-dark); 
+          stroke-width: 1;
+        }
+
+        .input-field {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+        .input-field::placeholder {
+            color: var(--text-light);
+            opacity: 0.7;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: var(--accent-2);
+            box-shadow: 0 0 10px rgba(179, 157, 219, 0.5);
+        }
+
+        .btn-primary {
+          background: linear-gradient(135deg, var(--accent-3), var(--accent-4));
+          color: white;
+          border: none;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          box-shadow: 0 5px 15px rgba(123, 104, 238, 0.3);
+        }
+        .btn-primary:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 8px 25px rgba(123, 104, 238, 0.4);
+        }
+
+        .btn-secondary {
+            color: var(--accent-2);
+            border: 1px solid var(--accent-2);
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        .btn-secondary:hover {
+            background-color: rgba(179, 157, 219, 0.1);
+            color: var(--text-dark);
+        }
+
+        .checkbox-custom {
+            appearance: none;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            width: 1.25rem;
+            height: 1.25rem;
+            border-radius: 0.375rem;
+            display: inline-block;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .checkbox-custom:checked {
+            background-color: var(--accent-3);
+            border-color: var(--accent-4);
+        }
+        .checkbox-custom:checked::after {
+            content: '\f00c'; /* Font Awesome check icon */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.8rem;
+        }
+
+        .message-box {
+            background-color: rgba(233, 100, 121, 0.1);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+        
+        .message-box.success {
+            background-color: rgba(78, 204, 163, 0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        /* Modal styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            padding: 2rem;
+            border-radius: 1.5rem;
+            width: 90%;
+            max-width: 400px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Preloader Styles */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999; /* Higher than particles, lower than modal */
+            opacity: 1;
+            transition: opacity 0.5s ease-out;
+        }
+        #splash-screen.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        #main-content {
+            opacity: 0;
+            transition: opacity 0.5s ease-in;
+        }
+        #main-content.visible {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+    
+    <!-- Splash Screen - This will be visible for 5 seconds -->
+    <div id="splash-screen">
+        <lottie-player src="https://lottie.host/2e4287b7-3cd2-498c-ad80-b3a1ca842065/veChRzM7XA.json"
+                       background="transparent"
+                       speed="1"
+                       style="width: 250px; height: 250px;"
+                       loop
+                       autoplay>
+        </lottie-player>
+    </div>
+
+    <!-- Main Login Content - Initially hidden -->
+    <div id="main-content" class="w-full max-w-md mx-auto">
+        
+        <div class="p-8 card-premium text-center">
+            <!-- The Lottie animation is added here at the top of the box -->
+            <lottie-player src="https://lottie.host/35a6eba6-2132-47fa-aa05-e370f997e25d/qKFeWe8Wpe.json"
+                           background="transparent"
+                           speed="1"
+                           style="width: 200px; height: 200px; margin: 0 auto 1.5rem auto;"
+                           loop
+                           autoplay>
+            </lottie-player>
+
+            <header class="mb-8">
+                <svg viewBox="0 0 500 100">
+                  <defs>
+                      <linearGradient id="premium-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:var(--accent-1);" />
+                        <stop offset="50%" style="stop-color:var(--accent-cream);" />
+                        <stop offset="100%" style="stop-color:var(--accent-2);" />
+                      </linearGradient>
+                  </defs>
+                  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" class="text-animated">FLONZA AI</text>
+                </svg>
+                <p class="text-lg font-semibold" style="color: var(--text-light); margin-top: -1rem;">Secure Login Access</p>
+            </header>
+            
+            <form id="login-form">
+                <div class="mb-6">
+                    <label for="access-key" class="block font-semibold mb-2 text-left" style="color: var(--text-light);">Enter Key</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-key absolute left-4 top-1/2 -translate-y-1/2" style="color: var(--text-light);"></i>
+                        <input type="password" id="access-key" placeholder="••••••••••••" class="input-field w-full pl-12 pr-5 py-3 rounded-xl">
+                    </div>
+                </div>
+                
+                <div class="flex items-center justify-end mb-8">
+                    <a href="https://t.me/DINOMODS1" target="_blank" rel="noopener noreferrer" class="btn-secondary px-4 py-2 rounded-xl text-sm">
+                        Get Key
+                    </a>
+                </div>
+                
+                <div id="status-message" class="hidden message-box p-3 rounded-lg mb-6 text-sm font-medium"></div>
+
+                <button type="submit" id="login-btn" class="btn-primary w-full py-3 rounded-xl text-lg flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-right-to-bracket"></i> Login
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="message-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4" id="message-modal-title" style="color: var(--text-dark);">Notification</h3>
+            <p id="message-modal-message" class="mb-6" style="color: var(--text-light);"></p>
+            <div class="flex justify-end">
+                <button id="close-message-modal" class="btn-primary px-6 py-2 rounded-xl">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // Particles JS - Same as main app
+        particlesJS('particles-js', {
+          particles: {
+            number: { value: 30, density: { enable: true, value_area: 800 } },
+            color: { value: "#b39ddb" },
+            shape: { type: "circle" },
+            opacity: { value: 0.5, random: true },
+            size: { value: 3, random: true },
+            line_linked: { enable: true, distance: 150, color: "#9d85c5", opacity: 0.4, width: 1 },
+            move: { enable: true, speed: 2, direction: "none", random: true, straight: false, out_mode: "out" }
+          },
+          interactivity: {
+            detect_on: "canvas",
+            events: { onhover: { enable: true, mode: "repulse" }, onclick: { enable: true, mode: "push" } }
+          }
+        });
+
+        // Firebase SDKs
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCP7K8lTOOmbDfrYGCnSqqGDoaJYzMIP88",
+            authDomain: "newro-7f7c8.firebaseapp.com",
+            projectId: "newro-7f7c8",
+            storageBucket: "newro-7f7c8.firebasestorage.app",
+            messagingSenderId: "255619551502",
+            appId: "1:255619551502:web:b9b4669a6febe44515875f",
+            databaseURL: "https://newro-7f7c8-default-rtdb.asia-southeast1.firebasedatabase.app"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getDatabase(app);
+        const keysPath = "accessKeys";
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get the splash screen and main content elements
+            const splashScreen = document.getElementById('splash-screen');
+            const mainContent = document.getElementById('main-content');
+            
+            // Wait for 5 seconds, then hide the splash screen and show the main content
+            setTimeout(() => {
+                splashScreen.classList.add('fade-out');
+                mainContent.classList.add('visible');
+            }, 5000);
+
+            const loginForm = document.getElementById('login-form');
+            const accessKeyInput = document.getElementById('access-key');
+            const statusMessage = document.getElementById('status-message');
+            const messageModal = document.getElementById('message-modal');
+            const messageModalTitle = document.getElementById('message-modal-title');
+            const messageModalMessage = document.getElementById('message-modal-message');
+            const closeMessageModalBtn = document.getElementById('close-message-modal');
+            
+            function showMessageModal(title, message, callback) {
+                messageModalTitle.textContent = title;
+                messageModalMessage.textContent = message;
+                messageModal.style.display = 'flex';
+                closeMessageModalBtn.onclick = () => {
+                    messageModal.style.display = 'none';
+                    if (callback) callback();
+                };
+            }
+
+            signInAnonymously(auth)
+                .then(() => {
+                    console.log("Signed in anonymously");
+                })
+                .catch((error) => {
+                    console.error("Authentication Error:", error);
+                    showMessageModal('Error', `Authentication failed: ${error.message}`);
+                });
+
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const enteredKey = accessKeyInput.value.trim();
+                if (enteredKey) {
+                    validateKey(enteredKey, false);
+                } else {
+                    showStatusMessage("Please enter an access key.", 'error');
+                }
+            });
+
+            function validateKey(key, isAutoCheck) {
+                const keysRef = ref(db, keysPath);
+                
+                onValue(keysRef, (snapshot) => {
+                    const data = snapshot.val();
+                    let keyFound = false, keyData = null;
+                    
+                    if (data) {
+                        for (const id in data) {
+                            if (data[id].key === key) {
+                                keyFound = true;
+                                keyData = data[id];
+                                break;
+                            }
+                        }
+                    }
+                    
+                    if (keyFound && keyData) {
+                        const now = new Date();
+                        const expiry = keyData.expiry ? new Date(keyData.expiry) : null;
+                        
+                        if (keyData.status === 'Active' && (!expiry || expiry > now)) {
+                            showStatusMessage("Login successful! Redirecting...", 'success');
+                            setTimeout(() => window.location.href = "https://fbdcrkf.vercel.app/", 1500);
+
+                        } else {
+                            showStatusMessage("Your key is invalid or has expired.", 'error');
+                        }
+                    } else {
+                        if (isAutoCheck) {
+                            // Don't show an error on auto-check, just wait for manual login
+                        } else {
+                            showStatusMessage("Invalid access key.", 'error');
+                        }
+                    }
+                }, { onlyOnce: true });
+            }
+
+            function showStatusMessage(message, type) {
+                statusMessage.textContent = message;
+                statusMessage.className = 'message-box p-3 rounded-lg mb-6 text-sm font-medium'; // Reset classes
+                if (type === 'success') {
+                    statusMessage.classList.add('success');
+                }
+                statusMessage.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
